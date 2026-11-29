@@ -4,13 +4,15 @@ Godot 4 addon (`addons/zokogames`); it loads in Godot 4.0 or newer, but builds t
 `JavaScriptBridge` in HTML5 exports, and answers with a built-in simulator in the editor and on desktop. It raises signals for
 ads, login, settings and room joins.
 
-Version 1.8.2 (written against the JavaScript SDK `@zoko/sdk` 1.8.1). Changes: [CHANGELOG.md](./CHANGELOG.md).
+Version 1.10.0 (written against the JavaScript SDK `@zoko/sdk` 1.10.0). Changes: [CHANGELOG.md](./CHANGELOG.md).
 Status: run headless in the official Godot 4.3 and 4.7.2 editors on macOS: the addon imports with zero errors and zero warnings, enabling the plugin registers the autoload, every public method and signal behaves as documented in simulator mode, and the Web export (4.3, Thread Support off) contains the bridge. Not yet run in a browser against the live portal; if something fails, send the engine version and the exact error to developer support.
 
 ## Versions
 
 | Wrapper | ZokoGames SDK |
 |---|---|
+| 1.10.0 | @zoko/sdk 1.10.0 |
+| 1.9.0 | @zoko/sdk 1.9.0 |
 | 1.8.2 | @zoko/sdk 1.8.1 |
 | 1.8.1 | @zoko/sdk 1.8.0 |
 | 1.8.0 | @zoko/sdk 1.8.0 |
@@ -181,6 +183,7 @@ Every member of the JavaScript SDK is available. Names follow GDScript snake_cas
 | `achievements.list` | `achievements_list(cb)` / `..._async` | Result is an Array of achievement Dictionaries. |
 | `achievements.unlock` | `achievements_unlock(key, cb)` / `..._async` | Result `{"ok": true, "unlocked": bool, "achievement": {...}}` or `{"ok": false, "reason": ...}`; guests and unknown keys resolve `ok: false`. |
 | `achievements.onUnlock` | `achievement_unlocked(achievement)` signal |  |
+| `debug.integrationReport` | Not wrapped in GDScript: the summary prints to the browser console by itself | SDK 1.9.0. Local mode and `?sdk_debug=true` only; the browser console shows the analytics integration check a few seconds after the last call. |
 
 
 ## Cloud save for user:// (IndexedDB mirror)
@@ -261,7 +264,7 @@ Every failure carries a code and a message (`{"code": String, "message": String,
 | `other` | Any other failure; read the message. |
 | `purchaseCancelled` | The player closed the checkout. |
 | `purchaseInProgress` | A purchase is already running. |
-| `purchaseInitFailed` | The checkout could not be opened (for example an unknown item id). |
+| `purchaseInitFailed` | The checkout could not be opened (for example an unknown item id). When the payment may still go through (SDK 1.10.0: checkout closed or timed out before the payment was confirmed, or a coin purchase got no answer), `error.pending` is `true` (absent otherwise): read the inventory again shortly and do not ask the player to buy again. |
 | `rateLimited` | Friends were requested more often than every 250 ms. |
 | `requestInProgress` | A request of the same kind is already running. |
 | `sdkDisabled` | The SDK is disabled where the game is embedded. |
